@@ -1,0 +1,19 @@
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Backups
+*.bak
+*~
+
+# Temporary files
+*.tmp
+*.temp

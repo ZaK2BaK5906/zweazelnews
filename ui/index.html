@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weazel News</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Camera Overlay -->
+    <div id="cameraOverlay" class="camera-overlay hidden">
+        <div class="camera-banner">
+            <div class="banner-logo">
+                <img src="logo.png" alt="Weazel News" onerror="this.style.display='none'">
+            </div>
+            <div class="banner-text">
+                <span class="flash-text">FLASH INFO</span>
+                <span class="live-text">WEAZEL NEWS - EN DIRECT</span>
+            </div>
+            <div class="banner-live">
+                <span class="live-indicator">● LIVE</span>
+            </div>
+        </div>
+
+        <!-- Bottom overlay -->
+        <div class="camera-footer">
+            <div class="news-ticker">
+                <div class="ticker-content">
+                    <span>WEAZEL NEWS</span>
+                    <span>●</span>
+                    <span>DERNIÈRES INFORMATIONS</span>
+                    <span>●</span>
+                    <span>BREAKING NEWS</span>
+                    <span>●</span>
+                    <span>ACTUALITÉS EN CONTINU</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recording indicator -->
+        <div class="recording-indicator">
+            <div class="rec-dot"></div>
+            <span>REC</span>
+        </div>
+    </div>
+
+    <!-- Article Editor -->
+    <div id="articleEditor" class="article-editor hidden">
+        <div class="editor-container">
+            <div class="editor-header">
+                <img src="logo.png" alt="Weazel News" class="editor-logo" onerror="this.style.display='none'">
+                <h2>📰 Publier un Article</h2>
+                <button class="close-btn" onclick="closeEditor()">×</button>
+            </div>
+
+            <div class="editor-body">
+                <div class="form-group">
+                    <label for="articleTitle">Titre de l'article</label>
+                    <input type="text" id="articleTitle" placeholder="Entrez le titre..." maxlength="100">
+                    <span class="char-count" id="titleCount">0/100</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="articleContent">Contenu</label>
+                    <textarea id="articleContent" placeholder="Rédigez votre article..." maxlength="1000" rows="10"></textarea>
+                    <span class="char-count" id="contentCount">0/1000</span>
+                </div>
+
+                <div class="editor-footer">
+                    <button class="btn btn-cancel" onclick="closeEditor()">Annuler</button>
+                    <button class="btn btn-publish" onclick="publishArticle()">Publier</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
