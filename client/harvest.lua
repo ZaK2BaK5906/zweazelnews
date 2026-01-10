@@ -25,12 +25,6 @@ function Draw3DText(coords, text, scale)
     end
 end
 
--- Draw Marker
-function DrawMarkerAt(coords, r, g, b, a)
-    DrawMarker(1, coords.x, coords.y, coords.z - 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5, 1.5, 1.0, r, g, b, a or 200, false, true, 2, false, nil, nil, false)
-    DrawMarker(28, coords.x, coords.y, coords.z + 1.0, 0.0, 0.0, 0.0, 0.0, 180.0, 0.0, 0.5, 0.5, 0.5, r, g, b, a or 200, false, true, 2, false, nil, nil, false)
-end
-
 -- Main harvest thread
 CreateThread(function()
     while true do
@@ -54,7 +48,17 @@ CreateThread(function()
                     r, g, b = 0, 100, 255
                 end
 
-                DrawMarkerAt(location.coords, r, g, b, 150)
+                -- Animated arrow marker
+                local bobHeight = math.sin(GetGameTimer() / 500.0) * 0.2
+                DrawMarker(
+                    2, -- Arrow pointing down
+                    location.coords.x, location.coords.y, location.coords.z + 1.5 + bobHeight,
+                    0.0, 0.0, 0.0,
+                    180.0, 0.0, 0.0,
+                    0.5, 0.5, 0.5,
+                    r, g, b, 200,
+                    true, true, 2, false, nil, nil, false
+                )
 
                 if distance < 10.0 then
                     Draw3DText(location.coords + vector3(0, 0, 1.0), location.label, 1.5)
@@ -91,7 +95,7 @@ CreateThread(function()
     end
 end)
 
--- Start harvest with custom progress
+-- Start harvest with 3D progress
 function StartHarvest(location)
     if not IsReporter() then
         ShowCustomNotification('Accès Refusé', 'Vous devez être reporter', 'error')
@@ -105,29 +109,17 @@ function StartHarvest(location)
 
     local playerPed = PlayerPedId()
 
-    -- Load animation
     RequestAnimDict(Config.Animations.harvest.dict)
     while not HasAnimDictLoaded(Config.Animations.harvest.dict) do
         Wait(10)
     end
 
-    -- Show custom progress
-    SendNUIMessage({
-        type = 'showProgress',
-        duration = location.duration,
-        label = 'Récolte en cours...'
-    })
-
-    -- Play animation
+    Start3DProgress(location.duration, 'Récolte en cours...')
     TaskPlayAnim(playerPed, Config.Animations.harvest.dict, Config.Animations.harvest.anim, 8.0, -8.0, location.duration, Config.Animations.harvest.flag, 0, false, false, false)
 
     Wait(location.duration)
 
-    -- Hide progress
-    SendNUIMessage({
-        type = 'hideProgress'
-    })
-
+    Stop3DProgress()
     ClearPedTasks(playerPed)
 
     harvestCooldowns[location.name] = GetGameTimer()

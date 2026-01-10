@@ -104,3 +104,8 @@ end
 
 -- Export
 exports('ShowCustomNotification', ShowCustomNotification)
+
+-- Receive server notifications
+RegisterNetEvent('zweazelnews:client:showNotification', function(title, message, type)
+    ShowCustomNotification(title, message, type)
+end)

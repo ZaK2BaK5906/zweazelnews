@@ -1,8 +1,7 @@
 -- Initialize radial menu
 CreateThread(function()
-    Wait(2000) -- Wait for ox_lib and ESX to load
+    Wait(2000)
 
-    -- Register submenu FIRST
     lib.registerRadial({
         id = 'weazel_actions',
         items = {
@@ -11,7 +10,7 @@ CreateThread(function()
                 icon = 'video',
                 onSelect = function()
                     if not IsReporter() then
-                        ShowNotification(_L('weazel_news'), _L('access_denied'), 'error')
+                        ShowCustomNotification('Accès Refusé', 'Vous devez être reporter', 'error')
                         return
                     end
                     TriggerEvent('zweazelnews:client:toggleCamera')
@@ -22,7 +21,7 @@ CreateThread(function()
                 icon = 'microphone',
                 onSelect = function()
                     if not IsReporter() then
-                        ShowNotification(_L('weazel_news'), _L('access_denied'), 'error')
+                        ShowCustomNotification('Accès Refusé', 'Vous devez être reporter', 'error')
                         return
                     end
                     TriggerEvent('zweazelnews:client:toggleMicrophone')
@@ -33,7 +32,7 @@ CreateThread(function()
                 icon = 'book',
                 onSelect = function()
                     if not IsReporter() then
-                        ShowNotification(_L('weazel_news'), _L('access_denied'), 'error')
+                        ShowCustomNotification('Accès Refusé', 'Vous devez être reporter', 'error')
                         return
                     end
                     TriggerEvent('zweazelnews:client:toggleNotepad')
@@ -44,27 +43,15 @@ CreateThread(function()
                 icon = 'newspaper',
                 onSelect = function()
                     if not IsReporter() then
-                        ShowNotification(_L('weazel_news'), _L('access_denied'), 'error')
+                        ShowCustomNotification('Accès Refusé', 'Vous devez être reporter', 'error')
                         return
                     end
                     TriggerEvent('zweazelnews:client:openArticleEditor')
-                end
-            },
-            {
-                label = 'Mode Interview',
-                icon = 'comments',
-                onSelect = function()
-                    if not IsReporter() then
-                        ShowNotification(_L('weazel_news'), _L('access_denied'), 'error')
-                        return
-                    end
-                    TriggerEvent('zweazelnews:client:toggleInterviewMode')
                 end
             }
         }
     })
 
-    -- THEN add the radial item
     lib.addRadialItem({
         id = 'weazel_news_menu',
         label = 'Weazel News',
@@ -77,11 +64,8 @@ CreateThread(function()
     end
 end)
 
--- Update on job change
 RegisterNetEvent('esx:setJob', function(job)
-    -- Refresh radial menu visibility when job changes
     if job.name == Config.JobName then
-        -- Remove and re-add to ensure it shows
         lib.removeRadialItem('weazel_news_menu')
         Wait(100)
         lib.addRadialItem({
@@ -95,19 +79,15 @@ RegisterNetEvent('esx:setJob', function(job)
     end
 end)
 
--- Alternative: Keybind to open menu directly
 RegisterKeyMapping('weazelnews', 'Menu Weazel News', 'keyboard', 'F6')
 RegisterCommand('weazelnews', function()
     if not IsReporter() then
-        ShowNotification(_L('weazel_news'), _L('access_denied'), 'error')
+        ShowCustomNotification('Accès Refusé', 'Vous devez être reporter', 'error')
         return
     end
-
-    -- Open the submenu directly
     lib.showRadialMenu('weazel_actions')
 end, false)
 
--- Cleanup on resource stop
 AddEventHandler('onResourceStop', function(resourceName)
     if GetCurrentResourceName() == resourceName then
         lib.removeRadialItem('weazel_news_menu')
