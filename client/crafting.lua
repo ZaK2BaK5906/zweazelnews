@@ -1,6 +1,5 @@
 local nearestCraftZone = false
 
--- Main crafting thread
 CreateThread(function()
     while true do
         local sleep = 1000
@@ -11,11 +10,18 @@ CreateThread(function()
         if distance < 50.0 then
             sleep = 0
 
-            -- Draw marker (green for crafting)
-            DrawMarker(1, Config.CraftingLocation.coords.x, Config.CraftingLocation.coords.y, Config.CraftingLocation.coords.z - 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5, 1.5, 1.0, 0, 255, 100, 150, false, true, 2, false, nil, nil, false)
-            DrawMarker(28, Config.CraftingLocation.coords.x, Config.CraftingLocation.coords.y, Config.CraftingLocation.coords.z + 1.0, 0.0, 0.0, 0.0, 0.0, 180.0, 0.0, 0.5, 0.5, 0.5, 0, 255, 100, 150, false, true, 2, false, nil, nil, false)
+            -- Animated arrow marker (green)
+            local bobHeight = math.sin(GetGameTimer() / 500.0) * 0.2
+            DrawMarker(
+                2,
+                Config.CraftingLocation.coords.x, Config.CraftingLocation.coords.y, Config.CraftingLocation.coords.z + 1.5 + bobHeight,
+                0.0, 0.0, 0.0,
+                180.0, 0.0, 0.0,
+                0.5, 0.5, 0.5,
+                0, 255, 100, 200,
+                true, true, 2, false, nil, nil, false
+            )
 
-            -- Draw 3D text
             if distance < 10.0 then
                 Draw3DText(Config.CraftingLocation.coords + vector3(0, 0, 1.0), 'FABRICATION JOURNAUX', 1.5)
 
@@ -37,7 +43,6 @@ CreateThread(function()
     end
 end)
 
--- Interaction thread
 CreateThread(function()
     while true do
         local sleep = 500
@@ -53,7 +58,6 @@ CreateThread(function()
     end
 end)
 
--- Open crafting menu
 function OpenCraftingMenu()
     if not IsReporter() then
         ShowCustomNotification('Accès Refusé', 'Vous devez être reporter', 'error')
@@ -90,33 +94,20 @@ function OpenCraftingMenu()
     lib.showContext('weazel_crafting')
 end
 
--- Start crafting with custom progress
 function StartCrafting(recipe)
     local playerPed = PlayerPedId()
 
-    -- Load animation
     RequestAnimDict(Config.Animations.crafting.dict)
     while not HasAnimDictLoaded(Config.Animations.crafting.dict) do
         Wait(10)
     end
 
-    -- Show custom progress
-    SendNUIMessage({
-        type = 'showProgress',
-        duration = recipe.duration,
-        label = 'Fabrication en cours...'
-    })
-
-    -- Play animation
+    Start3DProgress(recipe.duration, 'Fabrication en cours...')
     TaskPlayAnim(playerPed, Config.Animations.crafting.dict, Config.Animations.crafting.anim, 8.0, -8.0, recipe.duration, Config.Animations.crafting.flag, 0, false, false, false)
 
     Wait(recipe.duration)
 
-    -- Hide progress
-    SendNUIMessage({
-        type = 'hideProgress'
-    })
-
+    Stop3DProgress()
     ClearPedTasks(playerPed)
 
     TriggerServerEvent('zweazelnews:server:craft', recipe.name)

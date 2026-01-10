@@ -17,6 +17,7 @@ shared_scripts {
 client_scripts {
     'client/main.lua',
     'client/progress3d.lua',
+    'client/propdui.lua',
     'client/harvest.lua',
     'client/crafting.lua',
     'client/selling.lua',

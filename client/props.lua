@@ -29,14 +29,10 @@ function AttachProp(propConfig, animConfig)
     end
 
     local playerPed = PlayerPedId()
-
-    -- Load model
     local propModel = LoadPropModel(propConfig.model)
 
-    -- Create prop
     propObject = CreateObject(propModel, 0.0, 0.0, 0.0, true, true, false)
 
-    -- Attach to bone
     AttachEntityToEntity(
         propObject,
         playerPed,
@@ -46,7 +42,6 @@ function AttachProp(propConfig, animConfig)
         true, true, false, true, 1, true
     )
 
-    -- Play animation if provided
     if animConfig then
         LoadAnimation(animConfig.dict)
         TaskPlayAnim(playerPed, animConfig.dict, animConfig.anim, 8.0, -8.0, -1, animConfig.flag, 0, false, false, false)
@@ -69,6 +64,20 @@ function RemoveProp()
     isHoldingProp = false
     activePropId = nil
 end
+
+-- Draw DUI around active prop
+CreateThread(function()
+    while true do
+        local sleep = 100
+
+        if isHoldingProp and propObject and DoesEntityExist(propObject) and activePropId then
+            sleep = 0
+            DrawPropDUI(activePropId, propObject)
+        end
+
+        Wait(sleep)
+    end
+end)
 
 -- Toggle camera
 RegisterNetEvent('zweazelnews:client:toggleCamera', function()
