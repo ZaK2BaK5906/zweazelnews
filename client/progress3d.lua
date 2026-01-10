@@ -4,16 +4,31 @@ local progressDuration = 0
 local progressStartTime = 0
 local progressLabel = ''
 
--- Start 3D progress
-function Start3DProgress(duration, label)
+-- Draw 3D text helper
+function Draw3DText(coords, text, scale)
+    local onScreen, x, y = World3dToScreen2d(coords.x, coords.y, coords.z)
+    if onScreen then
+        SetTextScale(scale or 0.35, scale or 0.35)
+        SetTextFont(4)
+        SetTextProportional(1)
+        SetTextColour(255, 255, 255, 215)
+        SetTextEntry("STRING")
+        SetTextCentre(true)
+        AddTextComponentString(text)
+        DrawText(x, y)
+    end
+end
+
+-- Start 3D progress (GLOBAL)
+_G.Start3DProgress = function(duration, label)
     isProgressActive = true
     progressDuration = duration
     progressStartTime = GetGameTimer()
     progressLabel = label or 'En cours...'
 end
 
--- Stop 3D progress
-function Stop3DProgress()
+-- Stop 3D progress (GLOBAL)
+_G.Stop3DProgress = function()
     isProgressActive = false
     progressDuration = 0
     progressStartTime = 0

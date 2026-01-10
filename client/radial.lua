@@ -1,7 +1,13 @@
 -- Initialize radial menu
 CreateThread(function()
-    Wait(2000)
+    -- Wait for ESX to load
+    while not ESX.IsPlayerLoaded() do
+        Wait(100)
+    end
 
+    Wait(1000)
+
+    -- Register the submenu
     lib.registerRadial({
         id = 'weazel_actions',
         items = {
@@ -52,15 +58,22 @@ CreateThread(function()
         }
     })
 
-    lib.addRadialItem({
-        id = 'weazel_news_menu',
-        label = 'Weazel News',
-        icon = 'video',
-        menu = 'weazel_actions'
-    })
+    -- Only add the menu if player is reporter
+    if IsReporter() then
+        lib.addRadialItem({
+            id = 'weazel_news_menu',
+            label = 'Weazel News',
+            icon = 'video',
+            menu = 'weazel_actions'
+        })
 
-    if Config.Performance.enableDebug then
-        print('^2[Weazel News]^7 Radial menu registered')
+        if Config.Performance.enableDebug then
+            print('^2[Weazel News]^7 Radial menu registered for reporter')
+        end
+    else
+        if Config.Performance.enableDebug then
+            print('^3[Weazel News]^7 Player is not reporter, menu not added')
+        end
     end
 end)
 

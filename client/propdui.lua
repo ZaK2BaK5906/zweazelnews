@@ -30,18 +30,18 @@ function LoadParticleDict(dict)
     end
 end
 
--- Draw DUI around prop
-function DrawPropDUI(propType, propObject)
+-- Draw DUI around prop (GLOBAL)
+_G.DrawPropDUI = function(propType, propObject)
     if not propParticles[propType] then return end
-    
+
     local particleData = propParticles[propType]
-    
+
     -- Load particle dict
     LoadParticleDict(particleData.dict)
-    
+
     -- Get prop coords
     local propCoords = GetEntityCoords(propObject)
-    
+
     -- Draw light around prop
     DrawSpotLight(
         propCoords.x, propCoords.y, propCoords.z,
@@ -53,7 +53,7 @@ function DrawPropDUI(propType, propObject)
         3.0, -- Radius
         1.0  -- Falloff
     )
-    
+
     -- Draw subtle glow
     local alpha = math.floor(math.abs(math.sin(GetGameTimer() / 500.0)) * 100) + 50
     DrawMarker(
