@@ -1,3 +1,5 @@
+Locales = Locales or {}
+
 Locales['fr'] = {
     -- General
     ['weazel_news'] = 'Weazel News',
