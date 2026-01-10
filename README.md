@@ -1,6 +1,7 @@
 # 🎥 Weazel News - Reporter Job System
 
-Un système de job Reporter/Journaliste complet et optimisé pour FiveM avec ESX, ox_lib, ox_target et ox_inventory.
+Un système de job Reporter/Journaliste complet et optimisé pour FiveM avec ESX, ox_lib et ox_inventory.
+**Sans ox_target** - Utilise des marqueurs 3D/DUI pour toutes les interactions !
 
 ## ✨ Fonctionnalités
 
@@ -28,19 +29,24 @@ Un système de job Reporter/Journaliste complet et optimisé pour FiveM avec ESX
 - Validation et sanitisation des données
 
 ### 📦 Récolte et Production
-- Récolte de **papier** et **encre**
-- Fabrication de **journaux**
+- Récolte de **papier** et **encre** via **marqueurs 3D colorés**
+- Fabrication de **journaux** via **marqueur 3D vert**
+- **Texte 3D** au-dessus des zones d'interaction
+- **Texte UI** avec ox_lib quand proche
+- Appuyer sur **E** pour interagir
 - Système de cooldown anti-abus
 - Intégration complète avec ox_inventory
 - Animations immersives
 
 ### 💰 Vente de Journaux
-- Vente aux PNJ dans la rue via ox_target
-- Détection intelligente du PNJ le plus proche
+- Vente aux PNJ dans la rue avec **marqueur DUI vert au-dessus de leur tête**
+- Détection automatique du PNJ le plus proche (rayon 3m)
+- **Flèche verte** qui suit le PNJ visé
 - Vérification de validité (pas en combat, pas mort, pas en véhicule)
 - Prix variable et aléatoire
 - Système d'acceptation/refus RP
 - Cooldowns individuels et globaux
+- **Pas besoin d'ox_target** !
 
 ### 🎯 Menu Radial
 - Intégration avec ox_lib radial menu
@@ -52,9 +58,10 @@ Un système de job Reporter/Journaliste complet et optimisé pour FiveM avec ESX
 
 - **ESX Legacy** (dernière version)
 - **ox_lib** (dernière version)
-- **ox_target** (dernière version)
 - **ox_inventory** (dernière version)
 - **oxmysql** (pour les futures fonctionnalités)
+
+**Note:** ox_target n'est PAS requis ! Le système utilise des marqueurs 3D et du texte UI.
 
 ## 🚀 Installation
 
@@ -154,9 +161,9 @@ Pour personnaliser le logo et les visuels:
 
 1. **Obtenir le job**: `/setjob [id] reporter [grade]`
 2. **Ouvrir le menu**: Appuyez sur `F6` ou utilisez le radial menu
-3. **Récolter**: Allez aux points de récolte (blips sur la map)
-4. **Fabriquer**: Allez au point de fabrication Weazel News
-5. **Vendre**: Approchez des PNJ dans la rue et utilisez ox_target
+3. **Récolter**: Allez aux points de récolte (marqueurs 3D colorés) et appuyez sur **E**
+4. **Fabriquer**: Allez au point de fabrication Weazel News (marqueur vert) et appuyez sur **E**
+5. **Vendre**: Approchez des PNJ dans la rue (flèche verte au-dessus) et appuyez sur **E**
 6. **Sortir équipement**: Menu radial > Caméra/Micro/Carnet
 7. **Publier article**: Menu radial > Publier Article
 
@@ -220,10 +227,11 @@ Pour ajouter des DUI personnalisés autour de la tête:
 ## 📊 Optimisation Performance
 
 Le système est conçu pour être optimisé:
-- ox_target gère automatiquement les entités proches
-- Refresh rate configurable (`Config.Performance.targetRefreshRate`)
+- Marqueurs 3D affichés uniquement à proximité (distance check)
+- Sleep dynamique (1000ms loin, 0ms proche)
+- Détection PNJ optimisée avec GetGamePool
 - Cleanup automatique des props et DUI
-- Pas de boucles intensives
+- TextUI affiché uniquement quand nécessaire
 
 ### Monitoring
 
@@ -263,16 +271,28 @@ Le système est préparé pour:
 - Vérifiez que l'URL est correcte dans `config.lua`
 - Vérifiez que le webhook n'est pas expiré
 
-### ox_target ne fonctionne pas sur les PNJ
-- Assurez-vous que ox_target est bien démarré
-- Vérifiez les permissions ox_target
+### Les marqueurs 3D ne s'affichent pas
+- Assurez-vous d'avoir le job reporter
+- Vérifiez les coordonnées dans `config.lua`
+- Redémarrez le resource: `/restart zweazelnews`
+
+### Le radial menu ne s'affiche pas
+- Attendez 2-3 secondes après le spawn
+- Utilisez la touche F6 pour ouvrir directement le menu
+- Vérifiez que ox_lib est bien démarré AVANT zweazelnews
+
+### La vente aux PNJ ne marche pas
+- Assurez-vous d'avoir des journaux dans l'inventaire
+- Le PNJ doit être valide (pas en véhicule, pas mort, pas en combat)
+- Une flèche verte doit apparaître au-dessus du PNJ
 
 ## 📝 Credits
 
 - **Développé pour**: ZweazelNews
 - **Framework**: ESX Legacy
-- **Libraries**: ox_lib, ox_target, ox_inventory
+- **Libraries**: ox_lib, ox_inventory
 - **UI**: Custom NUI avec animations
+- **Interactions**: Marqueurs 3D/DUI (pas de ox_target requis)
 
 ## 📜 License
 
