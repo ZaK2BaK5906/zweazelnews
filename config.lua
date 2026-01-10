@@ -106,22 +106,25 @@ Config.NPCBlacklist = {
 -- Reporter Props
 Config.Props = {
     camera = {
+        id = 'camera',
         model = 'prop_v_cam_01',
         bone = 28422, -- Right hand bone
         offset = vector3(0.0, 0.0, 0.0),
         rotation = vector3(0.0, 0.0, 0.0)
     },
     microphone = {
+        id = 'microphone',
         model = 'p_ing_microphonel_01',
         bone = 28422,
-        offset = vector3(0.05, 0.05, 0.0),
-        rotation = vector3(-80.0, 0.0, 0.0)
+        offset = vector3(0.08, 0.03, 0.0),
+        rotation = vector3(-100.0, 0.0, 0.0)
     },
     notepad = {
+        id = 'notepad',
         model = 'prop_notepad_01',
         bone = 28422,
-        offset = vector3(0.0, 0.0, 0.0),
-        rotation = vector3(0.0, 0.0, 0.0)
+        offset = vector3(0.0, 0.0, 0.05),
+        rotation = vector3(10.0, 0.0, 0.0)
     }
 }
 
@@ -212,8 +215,8 @@ Config.Animations = {
         flag = 49
     },
     notepad = {
-        dict = 'amb@medic@standing@timid@base',
-        anim = 'base',
+        dict = 'amb@world_human_clipboard@male@idle_a',
+        anim = 'idle_a',
         flag = 49
     }
 }

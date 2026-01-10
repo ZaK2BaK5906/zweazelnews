@@ -1,5 +1,5 @@
 -- Props state
-local activeProp = nil
+local activePropId = nil
 local propObject = nil
 local isHoldingProp = false
 
@@ -25,6 +25,7 @@ end
 function AttachProp(propConfig, animConfig)
     if isHoldingProp then
         RemoveProp()
+        Wait(100)
     end
 
     local playerPed = PlayerPedId()
@@ -52,7 +53,7 @@ function AttachProp(propConfig, animConfig)
     end
 
     isHoldingProp = true
-    activeProp = propConfig
+    activePropId = propConfig.id
 end
 
 -- Remove prop
@@ -66,23 +67,23 @@ function RemoveProp()
     ClearPedTasks(playerPed)
 
     isHoldingProp = false
-    activeProp = nil
+    activePropId = nil
 end
 
 -- Toggle camera
 RegisterNetEvent('zweazelnews:client:toggleCamera', function()
     if not IsReporter() then
-        ShowNotification(_L('weazel_news'), _L('access_denied'), 'error')
+        ShowCustomNotification('Accès Refusé', 'Vous devez être reporter', 'error')
         return
     end
 
-    if activeProp and activeProp == Config.Props.camera then
+    if activePropId == 'camera' then
         RemoveProp()
-        ShowNotification(_L('weazel_news'), _L('camera_away'), 'info')
+        ShowCustomNotification('Weazel News', 'Caméra rangée', 'info')
         TriggerEvent('zweazelnews:client:disableCamera')
     else
         AttachProp(Config.Props.camera, Config.Animations.camera)
-        ShowNotification(_L('weazel_news'), _L('camera_out'), 'success')
+        ShowCustomNotification('Weazel News', 'Caméra sortie', 'success')
         TriggerEvent('zweazelnews:client:enableCamera')
     end
 end)
@@ -90,32 +91,32 @@ end)
 -- Toggle microphone
 RegisterNetEvent('zweazelnews:client:toggleMicrophone', function()
     if not IsReporter() then
-        ShowNotification(_L('weazel_news'), _L('access_denied'), 'error')
+        ShowCustomNotification('Accès Refusé', 'Vous devez être reporter', 'error')
         return
     end
 
-    if activeProp and activeProp == Config.Props.microphone then
+    if activePropId == 'microphone' then
         RemoveProp()
-        ShowNotification(_L('weazel_news'), _L('microphone_away'), 'info')
+        ShowCustomNotification('Weazel News', 'Microphone rangé', 'info')
     else
         AttachProp(Config.Props.microphone, Config.Animations.microphone)
-        ShowNotification(_L('weazel_news'), _L('microphone_out'), 'success')
+        ShowCustomNotification('Weazel News', 'Microphone sorti', 'success')
     end
 end)
 
 -- Toggle notepad
 RegisterNetEvent('zweazelnews:client:toggleNotepad', function()
     if not IsReporter() then
-        ShowNotification(_L('weazel_news'), _L('access_denied'), 'error')
+        ShowCustomNotification('Accès Refusé', 'Vous devez être reporter', 'error')
         return
     end
 
-    if activeProp and activeProp == Config.Props.notepad then
+    if activePropId == 'notepad' then
         RemoveProp()
-        ShowNotification(_L('weazel_news'), _L('notepad_away'), 'info')
+        ShowCustomNotification('Weazel News', 'Carnet rangé', 'info')
     else
         AttachProp(Config.Props.notepad, Config.Animations.notepad)
-        ShowNotification(_L('weazel_news'), _L('notepad_out'), 'success')
+        ShowCustomNotification('Weazel News', 'Carnet sorti', 'success')
     end
 end)
 
@@ -141,4 +142,4 @@ end)
 
 -- Export
 exports('IsHoldingProp', function() return isHoldingProp end)
-exports('GetActiveProp', function() return activeProp end)
+exports('GetActiveProp', function() return activePropId end)

@@ -88,3 +88,19 @@ end
 -- Export functions
 exports('IsReporter', IsReporter)
 exports('ShowNotification', ShowNotification)
+
+-- Custom notification system (no ox_lib)
+function ShowCustomNotification(title, message, type)
+    SendNUIMessage({
+        type = 'showNotification',
+        title = title,
+        message = message,
+        notifType = type or 'info'
+    })
+    
+    -- Sound
+    PlaySoundFrontend(-1, 'DELETE', 'HUD_DEATHMATCH_SOUNDSET', true)
+end
+
+-- Export
+exports('ShowCustomNotification', ShowCustomNotification)
