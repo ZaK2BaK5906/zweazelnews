@@ -7,6 +7,18 @@ Config.Locale = 'fr'
 Config.JobName = 'reporter'
 Config.RequiredJobGrade = 0 -- Minimum grade to access features
 
+-- Weazel News Office (visible to everyone)
+Config.WeazelOffice = {
+    coords = vector3(-598.61, -929.83, 23.86), -- Weazel News Building
+    blip = {
+        enabled = true,
+        sprite = 590, -- News building icon
+        color = 5, -- Purple
+        scale = 0.9,
+        label = 'Weazel News'
+    }
+}
+
 -- Discord Webhook
 Config.DiscordWebhook = '' -- Add your Discord webhook URL here
 Config.DiscordColor = 15158332 -- Red color for Weazel News
