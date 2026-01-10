@@ -27,26 +27,8 @@ end
 
 -- Draw Marker
 function DrawMarkerAt(coords, r, g, b, a)
-    DrawMarker(
-        1, -- Type (cylinder)
-        coords.x, coords.y, coords.z - 1.0,
-        0.0, 0.0, 0.0,
-        0.0, 0.0, 0.0,
-        1.5, 1.5, 1.0,
-        r, g, b, a or 200,
-        false, true, 2, false, nil, nil, false
-    )
-
-    -- Draw circle marker above
-    DrawMarker(
-        28, -- Type (circle)
-        coords.x, coords.y, coords.z + 1.0,
-        0.0, 0.0, 0.0,
-        0.0, 180.0, 0.0,
-        0.5, 0.5, 0.5,
-        r, g, b, a or 200,
-        false, true, 2, false, nil, nil, false
-    )
+    DrawMarker(1, coords.x, coords.y, coords.z - 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5, 1.5, 1.0, r, g, b, a or 200, false, true, 2, false, nil, nil, false)
+    DrawMarker(28, coords.x, coords.y, coords.z + 1.0, 0.0, 0.0, 0.0, 0.0, 180.0, 0.0, 0.5, 0.5, 0.5, r, g, b, a or 200, false, true, 2, false, nil, nil, false)
 end
 
 -- Main harvest thread
@@ -65,18 +47,15 @@ CreateThread(function()
             if distance < 50.0 then
                 sleep = 0
 
-                -- Choose color based on item
                 local r, g, b = 255, 255, 255
                 if location.item == 'paper' then
-                    r, g, b = 255, 255, 255 -- White for paper
+                    r, g, b = 255, 255, 255
                 elseif location.item == 'ink' then
-                    r, g, b = 0, 100, 255 -- Blue for ink
+                    r, g, b = 0, 100, 255
                 end
 
-                -- Draw marker
                 DrawMarkerAt(location.coords, r, g, b, 150)
 
-                -- Draw 3D text
                 if distance < 10.0 then
                     Draw3DText(location.coords + vector3(0, 0, 1.0), location.label, 1.5)
 
@@ -85,7 +64,6 @@ CreateThread(function()
                     end
                 end
 
-                -- Check if nearest
                 if distance < nearestDist and distance < 2.0 then
                     nearestDist = distance
                     nearestHarvestZone = location
@@ -102,76 +80,56 @@ CreateThread(function()
     while true do
         local sleep = 500
 
-        if nearestHarvestZone then
+        if nearestHarvestZone and IsReporter() then
             sleep = 0
-
-            -- Show help text
-            if IsReporter() then
-                lib.showTextUI(string.format('[E] %s', nearestHarvestZone.label), {
-                    position = "right-center",
-                    icon = 'hand-paper',
-                    style = {
-                        borderRadius = 5,
-                        backgroundColor = '#1a1a1a',
-                        color = 'white'
-                    }
-                })
-
-                if IsControlJustReleased(0, 38) then -- E key
-                    StartHarvest(nearestHarvestZone)
-                    lib.hideTextUI()
-                end
+            if IsControlJustReleased(0, 38) then
+                StartHarvest(nearestHarvestZone)
             end
-        else
-            lib.hideTextUI()
         end
 
         Wait(sleep)
     end
 end)
 
--- Start harvest
+-- Start harvest with custom progress
 function StartHarvest(location)
     if not IsReporter() then
-        ShowNotification(_L('weazel_news'), _L('access_denied'), 'error')
+        ShowCustomNotification('Accès Refusé', 'Vous devez être reporter', 'error')
         return
     end
 
-    -- Check cooldown
     if harvestCooldowns[location.name] and GetGameTimer() - harvestCooldowns[location.name] < location.cooldown then
-        ShowNotification(_L('weazel_news'), _L('harvest_cooldown'), 'error')
+        ShowCustomNotification('Weazel News', 'Attendez avant de récolter', 'error')
         return
     end
 
-    -- Start progress bar
-    if lib.progressBar({
-        duration = location.duration,
-        label = _L('harvesting'),
-        useWhileDead = false,
-        canCancel = true,
-        disable = {
-            move = true,
-            car = true,
-            combat = true
-        },
-        anim = {
-            dict = Config.Animations.harvest.dict,
-            clip = Config.Animations.harvest.anim,
-            flag = Config.Animations.harvest.flag
-        }
-    }) then
-        -- Success
-        harvestCooldowns[location.name] = GetGameTimer()
-        TriggerServerEvent('zweazelnews:server:harvest', location.name)
-    else
-        -- Cancelled
-        ShowNotification(_L('weazel_news'), _L('canceled'), 'error')
-    end
-end
+    local playerPed = PlayerPedId()
 
--- Cleanup on resource stop
-AddEventHandler('onResourceStop', function(resourceName)
-    if GetCurrentResourceName() == resourceName then
-        lib.hideTextUI()
+    -- Load animation
+    RequestAnimDict(Config.Animations.harvest.dict)
+    while not HasAnimDictLoaded(Config.Animations.harvest.dict) do
+        Wait(10)
     end
-end)
+
+    -- Show custom progress
+    SendNUIMessage({
+        type = 'showProgress',
+        duration = location.duration,
+        label = 'Récolte en cours...'
+    })
+
+    -- Play animation
+    TaskPlayAnim(playerPed, Config.Animations.harvest.dict, Config.Animations.harvest.anim, 8.0, -8.0, location.duration, Config.Animations.harvest.flag, 0, false, false, false)
+
+    Wait(location.duration)
+
+    -- Hide progress
+    SendNUIMessage({
+        type = 'hideProgress'
+    })
+
+    ClearPedTasks(playerPed)
+
+    harvestCooldowns[location.name] = GetGameTimer()
+    TriggerServerEvent('zweazelnews:server:harvest', location.name)
+end

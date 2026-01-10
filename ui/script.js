@@ -146,3 +146,35 @@ function GetParentResourceName() {
     }
     return resourceName;
 }
+
+// Breaking News
+const breakingNews = document.getElementById('breakingNews');
+const breakingTitle = document.getElementById('breakingTitle');
+const breakingContent = document.getElementById('breakingContent');
+const breakingAuthor = document.getElementById('breakingAuthor');
+
+// Add to message listener
+window.addEventListener('message', function(event) {
+    const data = event.data;
+    
+    if (data.type === 'showBreakingNews') {
+        showBreakingNews(data.title, data.content, data.author);
+    }
+});
+
+function showBreakingNews(title, content, author) {
+    breakingTitle.textContent = title;
+    breakingContent.textContent = content;
+    breakingAuthor.textContent = author;
+    
+    breakingNews.classList.remove('hidden');
+    
+    // Auto close after 15 seconds
+    setTimeout(function() {
+        closeBreakingNews();
+    }, 15000);
+}
+
+function closeBreakingNews() {
+    breakingNews.classList.add('hidden');
+}

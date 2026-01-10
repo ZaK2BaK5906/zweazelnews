@@ -1,7 +1,7 @@
 -- Open article editor
 RegisterNetEvent('zweazelnews:client:openArticleEditor', function()
     if not IsReporter() then
-        ShowNotification(_L('weazel_news'), _L('access_denied'), 'error')
+        ShowCustomNotification('Accès Refusé', 'Vous devez être reporter', 'error')
         return
     end
 
@@ -43,32 +43,27 @@ RegisterNUICallback('closeArticleEditor', function(data, cb)
     cb({ success = true })
 end)
 
--- Receive article notification
+-- Receive article notification - CUSTOM BREAKING NEWS
 RegisterNetEvent('zweazelnews:client:notifyArticle', function(article)
-    -- Show custom notification
-    ShowNotification(
-        _L('new_article_notification'),
-        string.format('**%s**\n%s: %s', article.title, _L('article_by'), article.author),
-        'info'
-    )
+    -- Show BIG custom notification
+    SendNUIMessage({
+        type = 'showBreakingNews',
+        title = article.title,
+        author = article.author,
+        content = article.content
+    })
 
-    -- Show additional on-screen notification
-    SetNotificationTextEntry('STRING')
-    AddTextComponentString(string.format('~r~📰 %s~s~\n%s\n~o~%s', _L('breaking_news'), article.title, article.author))
-    SetNotificationMessage('CHAR_LIFEINVADER', 'CHAR_LIFEINVADER', true, 1, _L('weazel_news'), article.title)
-    DrawNotification(false, true)
-
-    -- Play notification sound
-    PlaySoundFrontend(-1, 'DELETE', 'HUD_DEATHMATCH_SOUNDSET', true)
+    -- Play alert sound
+    PlaySoundFrontend(-1, 'CHECKPOINT_PERFECT', 'HUD_MINI_GAME_SOUNDSET', true)
 end)
 
 -- Command to test article notification (debug)
 if Config.Performance.enableDebug then
     RegisterCommand('testArticle', function()
         TriggerEvent('zweazelnews:client:notifyArticle', {
-            title = 'Test Article Title',
-            content = 'This is a test article content.',
-            author = 'Test Reporter'
+            title = 'BRAQUAGE EN COURS AU FLEECA',
+            content = 'Un braquage est actuellement en cours à la banque Fleeca de Legion Square. Les forces de l\'ordre sont sur place.',
+            author = 'Reporter Test'
         })
     end, false)
 end
