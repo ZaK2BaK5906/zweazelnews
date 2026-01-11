@@ -625,3 +625,187 @@ body {
 .breaking-author::before {
     content: '— Par ';
 }
+/* Boss Tablet */
+.boss-tablet {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.tablet-container {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 85vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    border: 2px solid #b90000;
+}
+
+.tablet-header {
+    background: linear-gradient(90deg, #b90000 0%, #8b0000 100%);
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #d10000;
+}
+
+.tablet-header h2 {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.tablet-body {
+    padding: 30px;
+    max-height: calc(85vh - 100px);
+    overflow-y: auto;
+}
+
+.employees-title {
+    font-size: 22px;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #b90000;
+}
+
+.employees-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.employee-card {
+    background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #444;
+    transition: all 0.3s ease;
+}
+
+.employee-card:hover {
+    border-color: #b90000;
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(185, 0, 0, 0.3);
+}
+
+.employee-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.employee-name {
+    font-size: 20px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.employee-grade {
+    font-size: 16px;
+    color: #b90000;
+    font-weight: 500;
+    padding: 5px 15px;
+    background: rgba(185, 0, 0, 0.2);
+    border-radius: 20px;
+    border: 1px solid #b90000;
+}
+
+.employee-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-action {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-promote {
+    background: linear-gradient(135deg, #28a745 0%, #20883b 100%);
+    color: #fff;
+}
+
+.btn-promote:hover {
+    background: linear-gradient(135deg, #20883b 0%, #1a6f31 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+}
+
+.btn-demote {
+    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+    color: #000;
+}
+
+.btn-demote:hover {
+    background: linear-gradient(135deg, #e0a800 0%, #c69500 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+}
+
+.btn-fire {
+    background: linear-gradient(135deg, #dc3545 0%, #bd2130 100%);
+    color: #fff;
+}
+
+.btn-fire:hover {
+    background: linear-gradient(135deg, #bd2130 0%, #9f1c27 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+}
+
+.btn-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Scrollbar styling for tablet */
+.tablet-body::-webkit-scrollbar {
+    width: 10px;
+}
+
+.tablet-body::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 5px;
+}
+
+.tablet-body::-webkit-scrollbar-thumb {
+    background: #b90000;
+    border-radius: 5px;
+}
+
+.tablet-body::-webkit-scrollbar-thumb:hover {
+    background: #d10000;
+}
+
+.no-employees {
+    text-align: center;
+    padding: 40px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 18px;
+}

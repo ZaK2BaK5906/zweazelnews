@@ -24,6 +24,7 @@ client_scripts {
     'client/camera.lua',
     'client/props.lua',
     'client/articles.lua',
+    'client/boss.lua',
     'client/radial.lua'
 }
 
@@ -32,7 +33,8 @@ server_scripts {
     'server/main.lua',
     'server/newspaper.lua',
     'server/discord.lua',
-    'server/articles.lua'
+    'server/articles.lua',
+    'server/boss.lua'
 }
 
 ui_page 'ui/index.html'
@@ -41,6 +43,7 @@ files {
     'ui/index.html',
     'ui/style.css',
     'ui/script.js',
+    'ui/script_boss.js',
     'ui/logo.png',
     'ui/breaking.gif'
 }

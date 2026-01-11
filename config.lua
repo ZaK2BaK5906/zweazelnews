@@ -6,6 +6,7 @@ Config.Locale = 'fr'
 -- Job Settings
 Config.JobName = 'reporter'
 Config.RequiredJobGrade = 0 -- Minimum grade to access features
+Config.BossGrade = 4 -- Boss grade for management tablet
 
 -- Weazel News Office (visible to everyone)
 Config.WeazelOffice = {

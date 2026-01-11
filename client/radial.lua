@@ -54,6 +54,18 @@ CreateThread(function()
                     end
                     TriggerEvent('zweazelnews:client:openArticleEditor')
                 end
+            },
+            {
+                label = 'Tablette Patron',
+                icon = 'user-tie',
+                onSelect = function()
+                    local IsBoss = exports.zweazelnews:IsBoss()
+                    if not IsBoss then
+                        ShowCustomNotification('Accès Refusé', 'Réservé au patron', 'error')
+                        return
+                    end
+                    TriggerEvent('zweazelnews:client:openBossTablet')
+                end
             }
         }
     })

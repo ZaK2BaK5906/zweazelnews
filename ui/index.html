@@ -88,10 +88,6 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
-</body>
-</html>
-
     <!-- Breaking News Alert -->
     <div id="breakingNews" class="breaking-news hidden">
         <div class="breaking-news-container">
@@ -106,3 +102,25 @@
             </div>
         </div>
     </div>
+
+    <!-- Boss Tablet -->
+    <div id="bossTablet" class="boss-tablet hidden">
+        <div class="tablet-container">
+            <div class="tablet-header">
+                <h2>👔 Gestion Weazel News</h2>
+                <button class="close-btn" onclick="closeBossTablet()">×</button>
+            </div>
+
+            <div class="tablet-body">
+                <div class="employees-title">👥 Employés</div>
+                <div id="employeesList" class="employees-list">
+                    <!-- Employee cards will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="script_boss.js"></script>
+</body>
+</html>
